@@ -5,6 +5,21 @@ Tutte le modifiche rilevanti a questo modulo sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/)
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [2.4.0] - 2026-12-03
+
+### Added
+- Dati strutturati prodotto (JSON-LD), per le *schede commercianti* di Google (Search Console):
+  - **Codice attributo marca** (es. `manufacturer`): `brand` del prodotto con l'etichetta dell'opzione; senza valore resta il nome organizzazione.
+  - **Codice attributo GTIN/EAN**: `gtin` se il valore ha 8, 12, 13 o 14 cifre.
+  - `offers.shippingDetails` (OfferShippingDetails) con **Costo di spedizione** (valuta base, convertito nella valuta corrente), **Spedizione gratuita da** (prezzo prodotto), **Giorni di preparazione** e **Giorni di trasporto** (`deliveryTime`, se entrambi indicati) e **Paese di spedizione e reso** (vuoto: paese di default dello store). Senza costo non viene generato.
+  - `offers.hasMerchantReturnPolicy` (MerchantReturnPolicy) con **Giorni per il reso** (0 = resi non accettati) e **Costi del reso** (a carico del cliente / gratuito), reso per posta. Senza giorni non viene generato.
+  - `offers.itemCondition` = NewCondition.
+
+### Changed
+- `name` troncato a 150 caratteri (oltre Google segnala *Lunghezza stringa non valida nel campo "name"*).
+- `description`: se il prodotto non ha meta description, descrizione breve né descrizione, il nome del prodotto.
+- Con i dati strutturati attivi il `<body>` della pagina prodotto non ha più `itemscope itemtype="schema.org/Product"` (messo da Luma/Hyvä): Google vedeva un secondo Product microdata incompleto (senza name, description, brand, spedizione, reso) e lo segnalava in Search Console.
+
 ## [2.3.2] - 2026-11-17
 
 ### Fixed
