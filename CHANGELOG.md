@@ -5,6 +5,11 @@ Tutte le modifiche rilevanti a questo modulo sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/)
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [2.4.2] - 2026-12-14
+
+### Fixed
+- Sitemap XML: l'apostrofo negli URL di prodotti, categorie e pagine CMS viene scritto come `%27`. Prima il doppio escape del core (`escapeUrl`) produceva `&amp;apos;` e Google scansionava URL con `&apos;` nel percorso, che rispondono 404.
+
 ## [2.4.1] - 2026-12-04
 
 ### Security
