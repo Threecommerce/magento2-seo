@@ -5,6 +5,12 @@ Tutte le modifiche rilevanti a questo modulo sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/)
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [2.4.1] - 2026-12-04
+
+### Security
+- Canonical delle pagine elenco del blog: i segmenti del percorso richiesto vengono ricodificati (`rawurlencode`), così caratteri come `"` e `<` digitati nell'URL non finiscono nel tag `<link rel="canonical">`.
+- Caricamento immagine Open Graph (admin): la risposta JSON non contiene più l'ID di sessione admin (chiave `cookie`, non usata dal caricatore).
+
 ## [2.4.0] - 2026-12-03
 
 ### Added
