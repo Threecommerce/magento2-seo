@@ -5,6 +5,15 @@ Tutte le modifiche rilevanti a questo modulo sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/)
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [2.5.0] - 2026-12-23
+
+### Added
+- Supporto **Mage-OS Blog** (`mage-os/module-blog`) per hreflang e cambio lingua: home del blog, post e categorie (`blog_index_index`, `blog_post_view`, `blog_category_view`), con le stesse regole di Mageplaza (chiave hreflang, altrimenti url_key). URL dal Permalink del modulo, path riconosciuti da `url_rewrite`.
+- `seo:hreflang:link` accetta `mageos_post` e `mageos_category`.
+
+### Changed
+- Il blog si legge tramite `Model\Blog\ActiveBlog`: il primo installato tra Mage-OS Blog e Mageplaza Blog. Mageplaza resta supportato.
+
 ## [2.4.2] - 2026-12-14
 
 ### Fixed
